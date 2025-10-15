@@ -1,0 +1,663 @@
+/* ==============================================================================
+   QUICK VIEW BUTTON
+   ============================================================================== */
+
+.quick-view-button {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    border-radius: 0 0 4px 4px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0;
+    transition: opacity 0.3s ease, background-color 0.2s ease;
+    z-index: 10;
+    text-align: center;
+}
+
+.quick-view-button:hover {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+/* Product Card Positioning Context */
+.product-card.product-item {
+    position: relative;
+}
+
+.product-card.product-item .link-wrapper {
+    position: relative;
+    display: block;
+}
+
+/* Show button on hover - handled by CSS, not JS */
+.product-card.product-item:hover .quick-view-button,
+article.has-quick-view-button:hover .quick-view-button {
+    opacity: 1;
+}
+
+/* ==============================================================================
+   MODAL OVERLAY
+   ============================================================================== */
+
+body.modal-open {
+    overflow: hidden;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ==============================================================================
+   MODAL CONTENT
+   ============================================================================== */
+
+.modal-content {
+    background: white;
+    border-radius: 8px;
+    max-width: 90vw;
+    max-height: 90vh;
+    width: 800px;
+    position: relative;
+    overflow: hidden;
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+/* ==============================================================================
+   MODAL INNER CONTAINER
+   ============================================================================== */
+
+.modal-inner-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    padding: 20px;
+    min-width: 700px;
+    box-sizing: border-box;
+    min-height: 500px;
+    overflow-y: auto;
+    /* Modern scrollbar styling */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+}
+
+/* Custom scrollbar for webkit browsers (Chrome, Safari, Edge) */
+.modal-inner-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-inner-container::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 10px;
+}
+
+.modal-inner-container::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+.modal-inner-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* ==============================================================================
+   PRODUCT DETAILS SECTION
+   ============================================================================== */
+
+.quick-view-product-details {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding-right: 10px;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    /* Modern scrollbar styling */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+}
+
+/* Custom scrollbar for webkit browsers (Chrome, Safari, Edge) */
+.quick-view-product-details::-webkit-scrollbar {
+    width: 8px;
+}
+
+.quick-view-product-details::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 10px;
+}
+
+.quick-view-product-details::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+.quick-view-product-details::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.quick-view-product-details h3.product-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #333;
+    line-height: 1.3;
+}
+
+.quick-view-product-details h3.product-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.quick-view-product-details h3.product-title a:hover {
+    text-decoration: underline;
+}
+
+.quick-view-product-details .product-type {
+    font-size: 13px;
+    color: #007bff;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    margin-top: 5px;
+}
+
+.quick-view-product-details .product-id-sku {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 8px;
+    font-family: monospace;
+}
+
+.quick-view-product-details .product-designer,
+.quick-view-product-details .product-materials,
+.quick-view-product-details .product-color,
+.quick-view-product-details .product-style,
+.quick-view-product-details .product-period,
+.quick-view-product-details .product-country,
+.quick-view-product-details .product-dimensions {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+
+.quick-view-product-details .product-price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 15px;
+}
+
+.quick-view-product-details .product-price .sold-out {
+    color: #d9534f;
+}
+
+.quick-view-product-details .product-price .special-price {
+    color: #28a745;
+    margin-right: 5px;
+}
+
+.quick-view-product-details .product-price .old-price {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.quick-view-product-details .quick-view-more-info {
+    color: #007bff;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 13px;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+    display: none;
+}
+
+.quick-view-product-details .quick-view-more-info:hover {
+    color: #0056b3;
+}
+
+/* ==============================================================================
+   ADD TO CART BUTTON
+   ============================================================================== */
+
+.modal_addBtn {
+    background-color: #144762;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease;
+}
+
+.modal_addBtn:hover {
+    background-color: #0c3345;
+}
+
+/* ==============================================================================
+   BUTTONS (Close & Navigation)
+   ============================================================================== */
+
+.close-button,
+.carousel-nav {
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+    padding: 0;
+    line-height: 1;
+}
+
+.close-button:hover,
+.carousel-nav:hover {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+    z-index: 1000001;
+}
+
+/* ==============================================================================
+   CAROUSEL CONTAINER
+   ============================================================================== */
+
+.quick-view-carousel-container {
+    width: 100%;
+    height: auto;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.quick-view-carousel {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.3s ease;
+    height: 100%;
+    width: 100%;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    flex-basis: 100%;
+    flex-shrink: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Zooming state for better UX */
+.carousel-slide.zooming {
+    cursor: zoom-out;
+}
+
+.carousel-slide.zooming img {
+    cursor: zoom-out;
+}
+
+.carousel-slide img,
+.thumb-image {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+}
+
+.carousel-slide img {
+    object-fit: contain;
+    cursor: zoom-in;
+    user-select: none;
+    transition: transform 0.15s ease-out, transform-origin 0s;
+    transform-origin: center center;
+    will-change: transform;
+}
+
+.thumb-image {
+    object-fit: cover;
+}
+
+/* ==============================================================================
+   IMAGE ZOOM - E-COMMERCE STYLE
+   ============================================================================== */
+
+/* Zoom is handled via CSS transform on the image itself
+   No overlay or magnifying glass needed - cleaner, more performant
+   Desktop: Image scales and follows mouse cursor
+   Mobile/Tablet: Tap to toggle zoom, drag to pan (touch-enabled) */
+
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+}
+
+.carousel-nav.prev {
+    left: 15px;
+}
+
+.carousel-nav.next {
+    right: 15px;
+}
+
+.carousel-nav:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* ==============================================================================
+   THUMBNAILS FOR NAVIGATION
+   ============================================================================== */
+
+.carousel-thumbnails {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    max-width: 100%;
+    /* Modern scrollbar styling */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+}
+
+/* Custom scrollbar for webkit browsers (Chrome, Safari, Edge) */
+.carousel-thumbnails::-webkit-scrollbar {
+    height: 8px;
+}
+
+.carousel-thumbnails::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 10px;
+}
+
+.carousel-thumbnails::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+.carousel-thumbnails::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.thumb-image-wrapper {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f0f0f0;
+}
+
+.thumb-image-wrapper.active {
+    border-color: #000;
+}
+
+
+/* ==============================================================================
+   LOADING STATE
+   ============================================================================== */
+
+.carousel-loading {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    font-size: 16px;
+    color: #666;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: rgba(255, 255, 255, 0.95);
+    z-index: 1000001;
+}
+
+/* Active loading spinner */
+.carousel-loading.active {
+    display: flex;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==============================================================================
+   UTILITY CLASSES
+   ============================================================================== */
+
+/* Hidden elements */
+.hidden {
+    display: none !important;
+}
+
+/* No images message styling */
+.carousel-slide.no-images {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.carousel-slide.no-images p {
+    color: #888;
+    margin: 10px 0;
+}
+
+.carousel-slide.no-images p.small {
+    font-size: 12px;
+    color: #aaa;
+}
+
+/* Old price should use CSS class, not inline style */
+.product-price .old-price {
+    text-decoration: line-through;
+}
+
+/* ==============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================== */
+
+@media (max-width: 1024px) {
+    .modal-content {
+        width: 95vw;
+        margin: 20px;
+        max-height: 95vh;
+    }
+
+    .modal-inner-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        gap: 15px;
+        min-width: unset;
+        overflow-y: auto;
+        padding-bottom: 60px;
+        min-height: unset;
+    }
+
+    .quick-view-carousel {
+        height: 350px;
+    }
+
+    .quick-view-product-details {
+        padding-right: 0;
+        padding-top: 0;
+    }
+
+    .close-button {
+        top: 10px;
+        right: 10px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .carousel-thumbnails {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 767px) {
+    .quick-view-button {
+        font-size: 10px;
+        padding: 6px 12px;
+    }
+
+    .modal-inner-container {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .quick-view-product-details h3.product-title {
+        font-size: 20px;
+    }
+
+    .quick-view-product-details .product-price {
+        font-size: 18px;
+    }
+
+    .quick-view-product-details .product-price .old-price {
+        font-size: 14px;
+    }
+
+    .quick-view-product-details .product-type {
+        font-size: 12px;
+    }
+
+    .quick-view-product-details .product-designer,
+    .quick-view-product-details .product-materials,
+    .quick-view-product-details .product-color,
+    .quick-view-product-details .product-style,
+    .quick-view-product-details .product-period,
+    .quick-view-product-details .product-country,
+    .quick-view-product-details .product-dimensions,
+    .quick-view-product-details .quick-view-more-info {
+        font-size: 13px;
+    }
+
+    .quick-view-product-details .product-id-sku {
+        display: none;
+    }
+
+    .modal_addBtn {
+        padding: 10px 15px;
+        font-size: 14px;
+        margin-top: 15px;
+    }
+
+    .quick-view-carousel {
+        height: 250px;
+        /* Fixed height for carousel on phones */
+    }
+
+    .carousel-nav {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+
+    .close-button {
+        width: 28px;
+        height: 28px;
+        font-size: 16px;
+    }
+
+    .thumb-image-wrapper {
+        width: 50px;
+        height: 50px;
+    }
+}
